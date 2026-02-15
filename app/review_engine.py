@@ -24,12 +24,12 @@ class ReviewEngine:
             request.compare_branch,
             request.folder
         )
-        
+                
         context = self.context.get_context(
             request.repo_path,
             request.folder
         )
-        
+                
         rules = self.rules.merge(request.custom_rules)
 
         prompt = self.prompt.build(

@@ -14,4 +14,9 @@ class LLMClient:
                 }
             }
         )
-        return response.json()["response"]
+        if response.status_code != 200:
+            raise Exception(f"Ollama API error: {response.status_code} - {response.text}")
+        data = response.json()
+        if 'response' not in data:
+            raise Exception(f"Unexpected response from Ollama: {data}")
+        return data["response"]
