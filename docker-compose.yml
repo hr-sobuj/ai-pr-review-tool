@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  pr-review:
+    build: .
+    container_name: pr-review
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+      - MODEL_NAME=${MODEL_NAME}
+    volumes:
+      - ./app:/workspace/app
+      - /home/habibur-rahman/Desktop/Maira/maira-console-web:/repo
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama   # model storage
+
+volumes:
+  ollama:
