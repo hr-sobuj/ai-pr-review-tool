@@ -11,7 +11,7 @@ services:
       - MODEL_NAME=${MODEL_NAME}
     volumes:
       - ./app:/workspace/app
-      - /home/habibur-rahman/Desktop/Maira/maira-console-web:/repo
+      - /Users/sobuj/Desktop/Office Project/maira-console-web:/repo
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     depends_on:
       - ollama
